@@ -80,7 +80,7 @@
 
         outputHashMode = "recursive";
         outputHashAlgo = "sha256";
-        outputHash = "sha256-ZS5Lph2joAXUZEoGi+yCVqTfQjOBlklEyDcIb32Nvig=";
+        outputHash = "sha256-LoZrFk+mhzvENx42qbeWLBRLyfcQbMfYtmV7hJlSToE=";
       };
 
       mpv = pkgs.mpv-unwrapped.overrideAttrs (old: {
