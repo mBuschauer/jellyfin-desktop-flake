@@ -38,8 +38,8 @@
       cargoLock = {
         lockFile = "${jellium-desktop-src}/src/Cargo.lock";
         outputHashes = {
-          "cryoglyph-0.1.0" = "sha256-KOKHPv+PZkwdMkGoR2nNixUAatUR23VYPW0hLHFQ08M=";
-          "iced_core-0.15.0-dev" = "sha256-MUV9CrQF2AhgpSxHqJS7DAhKrrW46AW5TyA6KM7KImI=";
+          "cryoglyph-0.1.0" = "sha256-u8HGmlBas91ydaGuXp+RIq8cMvR1TQtEnmRj3BJiYyg=";
+          "iced_core-0.15.0-dev" = "sha256-E2glnDAdEHmnX3eius6cWm7eFo9l3PO7RgQDD42aJsA=";
           "cosmic-text-0.19.0" = "sha256-93zdZ04BRwQTKqsdwYtFOaQkOsTzp2Aq4VQhNwFE8cQ=";
           # "wl-proxy-0.1.2" = "sha256-8NMNPhBSW2gLXc9bwyg2kmHb12XIaV6b4PjM62xLldQ=";
         };
@@ -53,14 +53,15 @@
 
         inherit cargoLock;
 
-        nativeBuildInputs = [
-          pkgs.cacert
-          pkgs.pkg-config
-          pkgs.python3
+        nativeBuildInputs = with pkgs; [
+          cacert
+          pkg-config
+          python3
         ];
 
         dontCargoBuild = true;
         dontCargoInstall = true;
+        dontCargoUseSystemLibs = true;
         doCheck = false;
 
         postUnpack = ''
@@ -80,7 +81,7 @@
 
         outputHashMode = "recursive";
         outputHashAlgo = "sha256";
-        outputHash = "sha256-LoZrFk+mhzvENx42qbeWLBRLyfcQbMfYtmV7hJlSToE=";
+        outputHash = "sha256-Nma3OWmhOYibqNNuet0LaQcGFRW58Ymk5cKZJ2cY6F8=";
       };
 
       mpv = pkgs.mpv-unwrapped.overrideAttrs (old: {
@@ -102,6 +103,17 @@
         doInstallCheck = false;
       });
 
+      # mpv is multi-output
+      #   libs live in `out`, headers + mpv.pc in `dev`
+      #   xtask --external-mpv expects a single prefix with both lib/ and include/
+      mpvPrefix = pkgs.symlinkJoin {
+        name = "jellium-desktop-mpv-prefix-${mpv.version}";
+        paths = [
+          mpv
+          mpv.dev
+        ];
+      };
+
       nativeBuildDeps = with pkgs; [
         pkg-config
         python3
@@ -110,48 +122,47 @@
         rustPlatform.bindgenHook
       ];
 
-      buildDeps =
-        with pkgs;
-        [
-          ffmpeg
+      buildDeps = [
+          pkgs.ffmpeg
 
-          wayland
-          libglvnd
-          libxcb
-          libxkbcommon
-          xcbutilcursor
-          systemd
-          mesa
+          pkgs.wayland
+          pkgs.libglvnd
+          pkgs.libxcb
+          pkgs.libxkbcommon
+          pkgs.xcbutilcursor
+          pkgs.systemd
+          pkgs.mesa
 
-          alsa-lib
-          atk
-          at-spi2-core
-          at-spi2-atk
-          cairo
-          cups
-          dbus
-          expat
-          fontconfig
-          freetype
-          gdk-pixbuf
-          glib
-          gtk3
-          nspr
-          nss
-          pango
-          libX11
-          libXcomposite
-          libXdamage
-          libXext
-          libXfixes
-          libXi
-          libXrandr
-          libXrender
-          libXtst
-          xcbutil
-          xcbutilkeysyms
-        ]
-        ++ [ mpv ];
+          pkgs.alsa-lib
+          pkgs.atk
+          pkgs.at-spi2-core
+          pkgs.at-spi2-atk
+          pkgs.cairo
+          pkgs.cups
+          pkgs.dbus
+          pkgs.expat
+          pkgs.fontconfig
+          pkgs.freetype
+          pkgs.gdk-pixbuf
+          pkgs.glib
+          pkgs.gtk3
+          pkgs.nspr
+          pkgs.nss
+          pkgs.pango
+          pkgs.libX11
+          pkgs.libXcomposite
+          pkgs.libXdamage
+          pkgs.libXext
+          pkgs.libXfixes
+          pkgs.libXi
+          pkgs.libXrandr
+          pkgs.libXrender
+          pkgs.libXtst
+          pkgs.xcbutil
+          pkgs.xcbutilkeysyms
+
+          mpv # uses defined mpv 
+        ];
 
       jellium-desktop = pkgs.rustPlatform.buildRustPackage {
         pname = "jellium-desktop";
@@ -169,10 +180,11 @@
         # The real build is driven by the project's xtask, not cargo directly.
         dontCargoBuild = true;
         dontCargoInstall = true;
+        dontCargoUseSystemLibs = true;
         doCheck = false;
 
         CEF_PATH = "${cef}";
-        EXTERNAL_MPV_DIR = "${mpv}";
+        EXTERNAL_MPV_DIR = "${mpvPrefix}";
 
         # Tell the linker where to find CEF's transitive dependencies at build time.
         NIX_LDFLAGS = "-rpath-link ${lib.makeLibraryPath buildDeps}";
@@ -186,7 +198,7 @@
           cp -rL ${cef} $NIX_BUILD_TOP/writable-cef
           chmod -R u+w $NIX_BUILD_TOP/writable-cef
 
-          cp -rL ${mpv} $NIX_BUILD_TOP/writable-mpv
+          cp -rL ${mpvPrefix} $NIX_BUILD_TOP/writable-mpv
           chmod -R u+w $NIX_BUILD_TOP/writable-mpv
         '';
 
@@ -261,7 +273,7 @@
         buildInputs = buildDeps;
 
         CEF_PATH = "${cef}";
-        EXTERNAL_MPV_DIR = "${mpv}";
+        EXTERNAL_MPV_DIR = "${mpvPrefix}";
 
         shellHook = ''
           echo "Jellyfin Desktop Dev Environment (Rust Edition)"
