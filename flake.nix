@@ -123,46 +123,46 @@
       ];
 
       buildDeps = [
-          pkgs.ffmpeg
+        pkgs.ffmpeg
 
-          pkgs.wayland
-          pkgs.libglvnd
-          pkgs.libxcb
-          pkgs.libxkbcommon
-          pkgs.xcbutilcursor
-          pkgs.systemd
-          pkgs.mesa
+        pkgs.wayland
+        pkgs.libglvnd
+        pkgs.libxcb
+        pkgs.libxkbcommon
+        pkgs.xcbutilcursor
+        pkgs.systemd
+        pkgs.mesa
 
-          pkgs.alsa-lib
-          pkgs.atk
-          pkgs.at-spi2-core
-          pkgs.at-spi2-atk
-          pkgs.cairo
-          pkgs.cups
-          pkgs.dbus
-          pkgs.expat
-          pkgs.fontconfig
-          pkgs.freetype
-          pkgs.gdk-pixbuf
-          pkgs.glib
-          pkgs.gtk3
-          pkgs.nspr
-          pkgs.nss
-          pkgs.pango
-          pkgs.libX11
-          pkgs.libXcomposite
-          pkgs.libXdamage
-          pkgs.libXext
-          pkgs.libXfixes
-          pkgs.libXi
-          pkgs.libXrandr
-          pkgs.libXrender
-          pkgs.libXtst
-          pkgs.xcbutil
-          pkgs.xcbutilkeysyms
+        pkgs.alsa-lib
+        pkgs.atk
+        pkgs.at-spi2-core
+        pkgs.at-spi2-atk
+        pkgs.cairo
+        pkgs.cups
+        pkgs.dbus
+        pkgs.expat
+        pkgs.fontconfig
+        pkgs.freetype
+        pkgs.gdk-pixbuf
+        pkgs.glib
+        pkgs.gtk3
+        pkgs.nspr
+        pkgs.nss
+        pkgs.pango
+        pkgs.libX11
+        pkgs.libXcomposite
+        pkgs.libXdamage
+        pkgs.libXext
+        pkgs.libXfixes
+        pkgs.libXi
+        pkgs.libXrandr
+        pkgs.libXrender
+        pkgs.libXtst
+        pkgs.xcbutil
+        pkgs.xcbutilkeysyms
 
-          mpv # uses defined mpv 
-        ];
+        mpv # uses defined mpv
+      ];
 
       jellium-desktop = pkgs.rustPlatform.buildRustPackage {
         pname = "jellium-desktop";
@@ -229,15 +229,17 @@
 
           # Symlink into /bin and wrap so the GPU drivers resolve at runtime.
           mkdir -p $out/bin
+          # Temporary fix for "[Main] Wayland paint: glEGLImageTargetTexture2DOES failed (0x502)"
+          # https://github.com/andrewrabert/jellium-desktop/issues/805
           makeWrapper $out/opt/jellium-desktop/jellium-desktop $out/bin/jellium-desktop \
-            --add-flags "--platform-paint=gpu" \  # temporary fix for ` [Main] Wayland paint: glEGLImageTargetTexture2DOES failed (0x502)`
+            --add-flags "--platform-paint=gpu" \
             --prefix LD_LIBRARY_PATH : ${
               lib.makeLibraryPath [
                 pkgs.libglvnd
                 pkgs.mesa
               ]
             }
-
+            
           # Desktop entry and icon.
           install -Dm644 resources/linux/net.nullsum.JelliumDesktop.svg \
             $out/share/icons/hicolor/scalable/apps/net.nullsum.JelliumDesktop.svg
