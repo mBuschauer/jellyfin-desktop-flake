@@ -230,6 +230,7 @@
           # Symlink into /bin and wrap so the GPU drivers resolve at runtime.
           mkdir -p $out/bin
           makeWrapper $out/opt/jellium-desktop/jellium-desktop $out/bin/jellium-desktop \
+            --add-flags "--platform-paint=gpu" \  # temporary fix for ` [Main] Wayland paint: glEGLImageTargetTexture2DOES failed (0x502)`
             --prefix LD_LIBRARY_PATH : ${
               lib.makeLibraryPath [
                 pkgs.libglvnd
