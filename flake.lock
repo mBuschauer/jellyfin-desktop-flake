@@ -3,11 +3,11 @@
     "jellium-desktop-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797832268,
-        "narHash": "sha256-uggCx8LMyrI1lIByJjPj/F6xxErmIaR+JpHJrVcbcK4=",
+        "lastModified": 1797994860,
+        "narHash": "sha256-diUL7GYgeLW81udi3eyRK1BwLWPIOKPAZx4yuwXhhSQ=",
         "ref": "refs/heads/main",
-        "rev": "5da08ba410e42653fd9cfc4e1c0cdb6c300e6165",
-        "revCount": 1281,
+        "rev": "1e8957300a21c467677aec1db19fabfe5c3d9950",
+        "revCount": 1282,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/andrewrabert/jellium-desktop.git"
