@@ -3,11 +3,11 @@
     "jellium-desktop-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798515799,
-        "narHash": "sha256-x6X7RJNFkIZHHvPTtLghDOCB7UZty/EK8k8VRk946ow=",
+        "lastModified": 1798568400,
+        "narHash": "sha256-fbT2rLBiFyJMasWZMWSZW5z4xWJ1OWHALWKTg37dZ+o=",
         "ref": "refs/heads/main",
-        "rev": "4695f88489cb3d1e1fd26ac5107678d7ae2b95ee",
-        "revCount": 1293,
+        "rev": "f1c05fde646d9a091ecc47552a4b527958719acc",
+        "revCount": 1302,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/andrewrabert/jellium-desktop.git"
@@ -20,11 +20,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798271609,
-        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
